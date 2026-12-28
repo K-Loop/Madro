@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --madro-bg-primary: #080D0A;
+    --madro-bg-secondary: #101812;
+    --madro-forest: #123B2B;
+    --madro-deep-green: #061B12;
+    --madro-gold: #D6A63B;
+    --madro-gold-light: #F1CC70;
+    --madro-cream: #F2EEE4;
+    --madro-white: #FFFFFF;
+    --madro-muted: #A6AAA5;
+  }
+
+  html {
+    background-color: #080D0A;
+    color: #F2EEE4;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #080D0A;
+    color: #F2EEE4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Minimal dark scrollbar with gold accents */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080D0A;
+  border-left: 1px solid rgba(214, 166, 59, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #123B2B 0%, #D6A63B 50%, #123B2B 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #D6A63B 0%, #F1CC70 50%, #D6A63B 100%);
+}
+
+/* Gold text gradient utility */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F1CC70 0%, #D6A63B 55%, #B88622 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Angled editorial frames for lookbook */
+.lookbook-skew {
+  transform: skewX(-6deg);
+}
+
+.lookbook-unskew {
+  transform: skewX(6deg) scale(1.14);
+}
+
+/* Subtle gold underline hover */
+.nav-gold-underline {
+  position: relative;
+}
+
+.nav-gold-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #D6A63B, #F1CC70);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-gold-underline:hover::after,
+.nav-gold-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* Lenis recommended smooth scroll css */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -120,9 +120,26 @@ export function HomePage() {
   return (
     <div ref={pageRef} className="overflow-hidden">
       {/* SECTION 1: CINEMATIC HERO */}
-      <section className="relative min-h-[88vh] lg:min-h-[94vh] flex items-center pt-24 pb-16 overflow-hidden bg-[#061B12]">
-        {/* Background Campaign Image with AnimatePresence & Parallax */}
-        <div ref={heroBgRef} className="absolute inset-0 -top-10 -bottom-10 pointer-events-none">
+      <section className="relative bg-[#080D0A] lg:bg-[#061B12] overflow-hidden lg:min-h-[94vh] lg:flex lg:items-center pt-18 sm:pt-20 lg:pt-24 pb-12 lg:pb-16">
+        {/* Mobile & Tablet Campaign Visual Stage (< lg): frames full models cleanly without horizontal clipping */}
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:hidden overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={`mob-${activeHero.id}`}
+              src={activeHero.image}
+              alt={activeHero.alt}
+              initial={{ opacity: 0.25, scale: 1.04 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.25 }}
+              transition={{ duration: 0.8, ease: EASE_PREMIUM }}
+              className="w-full h-full object-cover object-[86%_18%]"
+            />
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080D0A] via-[#080D0A]/20 to-[#080D0A]/55" />
+        </div>
+
+        {/* Desktop Background Campaign Image (>= lg) with AnimatePresence & Parallax */}
+        <div ref={heroBgRef} className="hidden lg:block absolute inset-0 -top-10 -bottom-10 pointer-events-none">
           <AnimatePresence mode="wait">
             <motion.img
               key={activeHero.id}
@@ -132,12 +149,12 @@ export function HomePage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0.2 }}
               transition={{ duration: 0.9, ease: EASE_PREMIUM }}
-              className="w-full h-full object-cover object-center lg:object-right"
+              className="w-full h-full object-cover object-[80%_20%]"
             />
           </AnimatePresence>
 
           {/* Deep green & obsidian editorial vignette gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080D0A] via-[#080D0A]/78 to-transparent lg:via-[#080D0A]/62" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080D0A] via-[#080D0A]/65 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#080D0A] via-transparent to-[#080D0A]/60" />
         </div>
 
@@ -157,7 +174,7 @@ export function HomePage() {
           </span>
         </div>
 
-        <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-10 -mt-10 sm:-mt-14 lg:mt-0">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -222,7 +239,7 @@ export function HomePage() {
             </motion.div>
 
             {/* Campaign Indicators (01 / 03) */}
-            <div className="mt-14 flex items-center gap-5">
+            <div className="mt-8 lg:mt-14 flex items-center gap-5">
               <div className="flex items-center gap-3">
                 <span className="font-display text-sm font-bold tracking-widest text-[#F2EEE4]">
                   {activeHero.id}{' '}
@@ -380,7 +397,7 @@ export function HomePage() {
             src={BRAND_IMAGES.identityMountainBack}
             alt="Back view of model wearing MADRO apparel against misty alpine mountain peaks"
             loading="lazy"
-            className="w-full h-full object-cover object-center lg:object-right opacity-85"
+            className="w-full h-full object-cover object-[76%_25%] lg:object-right opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#080D0A] via-[#080D0A]/80 to-[#080D0A]/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#080D0A] via-transparent to-[#080D0A]/75" />
